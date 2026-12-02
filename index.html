@@ -1631,6 +1631,79 @@
                 padding: 22px;
             }
         }
+
+        .tailoring-stage-box {
+        position: relative;
+        min-height: 270px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background: var(--surface);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        }
+
+        .stage-panel {
+        display: none;
+        width: 100%;
+        animation: fadeStage 0.45s ease;
+        }
+
+        .stage-panel.is-active {
+        display: block;
+        }
+
+        .tailor-svg {
+        width: 100%;
+        height: auto;
+        display: block;
+        }
+
+        .stitch-anim {
+        animation: dashMove 1.4s linear infinite;
+        }
+
+        @keyframes dashMove {
+        to {
+            stroke-dashoffset: -24;
+        }
+        }
+
+        @keyframes fadeStage {
+        from {
+            opacity: 0;
+            transform: translateY(6px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        }
+
+        .stage-dots {
+        display: flex;
+        gap: 8px;
+        padding: 10px 14px 14px;
+        justify-content: center;
+        flex-wrap: wrap;
+        }
+
+        .stage-dot {
+        border: 2px solid var(--border-brutal, #1C1917);
+        background: var(--surface);
+        color: var(--text-main);
+        font-size: 0.78rem;
+        font-weight: 800;
+        padding: 5px 12px;
+        border-radius: 9999px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        }
+
+        .stage-dot.is-active {
+        background: var(--primary, #EAB308);
+        box-shadow: 2px 2px 0px #1C1917;
+        }
     </style>
 </head>
 <body>
@@ -1738,13 +1811,139 @@
                     <!-- Kanan: Visual Hero dengan Gaya Neo-Brutalism -->
                     <div class="hero-visual reveal-item delay-1 is-visible">
                         <div class="hero-card-main">
-                            <div class="floating-tape-badge">Pola Lukis Tangan</div>
-                            <div class="hero-img-box">
-                                <img 
-                                    src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=900&q=80" 
-                                    alt="Suasana kerja di Kedai Jahit Anggun dengan kain dan peralatan jahitan"
-                                    onerror="this.src='https://placehold.co/600x680/1D4ED8/FFFFFF?text=Kedai+Jahit+Anggun'"
-                                >
+                            <div class="floating-tape-badge" id="stitchStageBadge">Tahap 1/3 • Pola & Potongan</div>
+
+                            <div class="hero-img-box tailoring-stage-box">
+                                <!-- Tahap 1: Kain & Pola -->
+                                <div class="stage-panel is-active" data-stage="0">
+                                    <svg viewBox="0 0 420 260" class="tailor-svg" aria-label="Pola dan potongan kain Baju Melayu">
+                                    <defs>
+                                        <linearGradient id="polaGoldGrad" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#F6E6B4" />
+                                        <stop offset="100%" stop-color="#EAB308" stop-opacity="0.45" />
+                                        </linearGradient>
+                                    </defs>
+
+                                    <rect x="28" y="26" width="364" height="206" rx="14" fill="#FFFDF8" stroke="#1C1917" stroke-width="2.5" />
+
+                                    <!-- Garis grid meja potong -->
+                                    <path d="M52 52 H368 M52 86 H368 M52 120 H368 M52 154 H368 M52 188 H368" stroke="#E5DEC9" stroke-width="1" />
+                                    <path d="M90 38 V200 M150 38 V200 M210 38 V200 M270 38 V200 M330 38 V200" stroke="#E5DEC9" stroke-width="1" />
+
+                                    <!-- Pola Baju Melayu atas kain -->
+                                    <path d="M138 56 L162 56 L176 70 L190 56 L214 56 L252 78 L236 116 L212 106 L212 188 L116 188 L116 106 L92 116 L76 78 Z"
+                                            fill="url(#polaGoldGrad)" stroke="#1C1917" stroke-width="2.2" stroke-dasharray="6 4" stroke-linejoin="round" />
+
+                                    <!-- Gunting kain -->
+                                    <g transform="translate(278, 72)">
+                                        <circle cx="0" cy="0" r="11" fill="none" stroke="#1D4ED8" stroke-width="2.8" />
+                                        <circle cx="0" cy="30" r="11" fill="none" stroke="#1D4ED8" stroke-width="2.8" />
+                                        <line x1="10" y1="5" x2="66" y2="24" stroke="#1C1917" stroke-width="3" stroke-linecap="round" />
+                                        <line x1="10" y1="25" x2="66" y2="6" stroke="#1C1917" stroke-width="3" stroke-linecap="round" />
+                                        <circle cx="28" cy="15" r="2.2" fill="#EAB308" stroke="#1C1917" stroke-width="1.2" />
+                                    </g>
+
+                                    <text x="210" y="220" text-anchor="middle" font-size="11" font-weight="700" fill="#1C1917">01. Ukur badan, lukis pola &amp; potong kain</text>
+                                    </svg>
+                                </div>
+
+                                <!-- Tahap 2: Sedang Dijahit (Baju Melayu) -->
+                                <div class="stage-panel" data-stage="1">
+                                    <svg viewBox="0 0 420 260" class="tailor-svg" aria-label="Proses menjahit Baju Melayu">
+                                    <defs>
+                                        <linearGradient id="fabricDraftGrad" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#FFFDF8" />
+                                        <stop offset="100%" stop-color="#ECE3D0" />
+                                        </linearGradient>
+                                    </defs>
+
+                                    <rect x="28" y="26" width="364" height="206" rx="14" fill="#FAF6EE" stroke="#1C1917" stroke-width="2.5" />
+
+                                    <!-- Badan & Lengan Baju Melayu -->
+                                    <path d="M168 58 L194 58 L210 74 L226 58 L252 58
+                                            L302 82 L284 126 L256 114 L256 196 L164 196 L164 114 L136 126 L118 82 Z"
+                                            fill="url(#fabricDraftGrad)" stroke="#1C1917" stroke-width="2.5" stroke-linejoin="round" />
+
+                                    <!-- Kolar Cekak Musang -->
+                                    <rect x="195" y="50" width="30" height="18" rx="4" fill="#F6E6B4" stroke="#1C1917" stroke-width="2.2" />
+                                    <circle cx="210" cy="56" r="1.8" fill="#1C1917" />
+                                    <circle cx="210" cy="63" r="1.8" fill="#1C1917" />
+
+                                    <!-- Garis jahitan animasi -->
+                                    <path d="M169 66 L169 191 M251 66 L251 191 M169 191 L251 191 M136 119 L161 110 M284 119 L259 110"
+                                            fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-dasharray="6 4" class="stitch-anim" />
+
+                                    <text x="210" y="220" text-anchor="middle" font-size="11" font-weight="700" fill="#1C1917">02. Cantuman pesak, lengan &amp; jahitan kemas</text>
+                                    </svg>
+                                </div>
+
+                                <!-- Tahap 3: Baju Melayu Siap Lengkap dengan Samping -->
+                                <div class="stage-panel" data-stage="2">
+                                    <svg viewBox="0 0 420 260" class="tailor-svg" aria-label="Baju Melayu siap dijahit lengkap dengan samping">
+                                    <defs>
+                                        <linearGradient id="bajuMelayuGrad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#2563EB" />
+                                        <stop offset="100%" stop-color="#1E3A8A" />
+                                        </linearGradient>
+                                        <linearGradient id="sampingEmasGrad" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#FACC15" />
+                                        <stop offset="55%" stop-color="#EAB308" />
+                                        <stop offset="100%" stop-color="#B47B04" />
+                                        </linearGradient>
+                                    </defs>
+
+                                    <rect x="28" y="26" width="364" height="206" rx="14" fill="#F3ECE0" stroke="#1C1917" stroke-width="2.5" />
+
+                                    <!-- Badan & Lengan Baju Melayu -->
+                                    <path d="M168 58 L194 58 L210 74 L226 58 L252 58
+                                            L302 82 L284 126 L256 114 L256 196 L164 196 L164 114 L136 126 L118 82 Z"
+                                            fill="url(#bajuMelayuGrad)" stroke="#1C1917" stroke-width="2.5" stroke-linejoin="round" />
+
+                                    <!-- Kolar Cekak Musang + Butang -->
+                                    <rect x="195" y="50" width="30" height="18" rx="4" fill="#1D4ED8" stroke="#1C1917" stroke-width="2.2" />
+                                    <circle cx="210" cy="56" r="2" fill="#FACC15" />
+                                    <circle cx="210" cy="63" r="2" fill="#FACC15" />
+
+                                    <!-- Placket & 3 Butang -->
+                                    <line x1="210" y1="74" x2="210" y2="152" stroke="#93C5FD" stroke-width="1.6" stroke-dasharray="3 3" />
+                                    <circle cx="210" cy="86" r="3" fill="#FACC15" stroke="#1C1917" stroke-width="1.2" />
+                                    <circle cx="210" cy="104" r="3" fill="#FACC15" stroke="#1C1917" stroke-width="1.2" />
+                                    <circle cx="210" cy="122" r="3" fill="#FACC15" stroke="#1C1917" stroke-width="1.2" />
+
+                                    <!-- Poket Dada Kiri & 2 Poket Bawah -->
+                                    <rect x="223" y="92" width="22" height="24" rx="2" fill="none" stroke="#93C5FD" stroke-width="1.5" />
+                                    <line x1="223" y1="98" x2="245" y2="98" stroke="#93C5FD" stroke-width="1.5" />
+
+                                    <rect x="174" y="138" width="28" height="32" rx="2" fill="none" stroke="#93C5FD" stroke-width="1.5" />
+                                    <line x1="174" y1="145" x2="202" y2="145" stroke="#93C5FD" stroke-width="1.5" />
+
+                                    <rect x="218" y="138" width="28" height="32" rx="2" fill="none" stroke="#93C5FD" stroke-width="1.5" />
+                                    <line x1="218" y1="145" x2="246" y2="145" stroke="#93C5FD" stroke-width="1.5" />
+
+                                    <!-- Cuff Lengan Kiri & Kanan -->
+                                    <path d="M136 126 L124 121 L129 109 L142 114 Z" fill="#1E3A8A" stroke="#1C1917" stroke-width="2" />
+                                    <path d="M284 126 L296 121 L291 109 L278 114 Z" fill="#1E3A8A" stroke="#1C1917" stroke-width="2" />
+
+                                    <!-- Samping di Bahagian Bawah -->
+                                    <path d="M164 152 L256 152 L262 198 L224 192 L210 202 L196 192 L158 198 Z"
+                                            fill="url(#sampingEmasGrad)" stroke="#1C1917" stroke-width="2.2" stroke-linejoin="round" />
+                                    <line x1="176" y1="154" x2="173" y2="195" stroke="#1C1917" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.6" />
+                                    <line x1="244" y1="154" x2="247" y2="195" stroke="#1C1917" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.6" />
+
+                                    <!-- Badge Siap -->
+                                    <rect x="272" y="42" width="102" height="24" rx="12" fill="#FACC15" stroke="#1C1917" stroke-width="2" />
+                                    <text x="323" y="58" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1C1917">✓ SIAP KEMAS</text>
+
+                                    <text x="210" y="220" text-anchor="middle" font-size="11" font-weight="700" fill="#1C1917">03. Baju Melayu siap dengan butang &amp; samping</text>
+                                    </svg>
+                                </div>
+
+                                <!-- Butang Tukar Tahap Manual -->
+                                <div class="stage-dots" role="tablist" aria-label="Pilih tahap jahitan">
+                                    <button type="button" class="stage-dot is-active" onclick="setTailorStage(0)">1. Pola</button>
+                                    <button type="button" class="stage-dot" onclick="setTailorStage(1)">2. Jahit</button>
+                                    <button type="button" class="stage-dot" onclick="setTailorStage(2)">3. Siap</button>
+                                </div>
                             </div>
                         </div>
 
@@ -1756,7 +1955,7 @@
                             </div>
                             <div>
                                 <strong style="display:block; font-size:0.95rem;">Jahitan Tepi Halus</strong>
-                                <span style="font-size:0.82rem; color:var(--text-muted);">Benang padan warna kain & jahitan dalam kemas.</span>
+                                <span style="font-size:0.82rem; color:var(--text-muted);">Benang padan warna kain &amp; jahitan dalam kemas.</span>
                             </div>
                         </div>
                     </div>
@@ -3000,6 +3199,49 @@
                 popupBookingForm.reset();
             });
         });
+
+        (function () {
+        const stages = [
+            { badge: 'Tahap 1/3 • Pola & Potongan' },
+            { badge: 'Tahap 2/3 • Proses Jahitan' },
+            { badge: 'Tahap 3/3 • Baju Siap Kemas' }
+        ];
+
+        let currentStage = 0;
+        let stageTimer;
+
+        function renderStage(index) {
+            currentStage = index % stages.length;
+
+            const panels = document.querySelectorAll('.tailoring-stage-box .stage-panel');
+            const dots = document.querySelectorAll('.tailoring-stage-box .stage-dot');
+            const badge = document.getElementById('stitchStageBadge');
+
+            panels.forEach((panel, i) => panel.classList.toggle('is-active', i === currentStage));
+            dots.forEach((dot, i) => dot.classList.toggle('is-active', i === currentStage));
+
+            if (badge && stages[currentStage]) {
+            badge.textContent = stages[currentStage].badge;
+            }
+        }
+
+        window.setTailorStage = function (index) {
+            renderStage(index);
+            clearInterval(stageTimer);
+            startAutoStage();
+        };
+
+        function startAutoStage() {
+            stageTimer = setInterval(() => {
+            renderStage(currentStage + 1);
+            }, 2800);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderStage(0);
+            startAutoStage();
+        });
+        })();
     </script>
 </body>
 </html>
